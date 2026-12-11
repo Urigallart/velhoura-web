@@ -5,11 +5,10 @@ import { Footer } from "@/components/layout/Footer";
 import { ContactModal } from "@/components/contact/ContactModal";
 import { SmoothAnchors } from "@/components/layout/SmoothAnchors";
 import { AssistantChat } from "@/components/assistant/AssistantChat";
-import { CookieNotice } from "@/components/legal/CookieNotice";
+import { CookieConsent } from "@/components/legal/CookieConsent";
 import { contact, site } from "@/data/site";
 import { maintenance, plans } from "@/data/plans";
 import { gateScript } from "@/components/intro/geometry";
-import { Analytics } from "@vercel/analytics/next";
 import { HtmlLang } from "@/i18n/HtmlLang";
 import "./globals.css";
 
@@ -248,9 +247,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <ContactModal />
         <AssistantChat />
-        <CookieNotice />
-        {/* Cookieless visit counts: see the legal texts before changing this. */}
-        <Analytics />
+        {/* Consent banner; also mounts the visit counter, only once accepted.
+            See the legal texts before changing what it loads. */}
+        <CookieConsent />
       </body>
     </html>
   );

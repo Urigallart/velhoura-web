@@ -25,7 +25,7 @@ export const owner = {
 };
 
 /** Date shown as "last updated" on every legal document. */
-export const legalUpdated = "19 de octubre de 2026";
+export const legalUpdated = "11 de diciembre de 2026";
 
 /**
  * Third parties that process personal data for the site (encargados del
@@ -34,8 +34,8 @@ export const legalUpdated = "19 de octubre de 2026";
 export const processors = [
   {
     name: "Vercel Inc.",
-    role: "Alojamiento de la web",
-    data: "Dirección IP y datos técnicos de la conexión, en los registros del servidor",
+    role: "Alojamiento de la web y, si la aceptas, medición de visitas (Vercel Web Analytics)",
+    data: "Dirección IP y datos técnicos de la conexión, en los registros del servidor; con tu permiso, páginas vistas de forma agregada",
     country: "Estados Unidos",
   },
   {
@@ -56,7 +56,13 @@ export const processors = [
 export const retention = "12 meses";
 
 /**
- * The only thing the site stores in the browser: the localStorage flag that
- * remembers the cookie notice was closed. Named in the cookie policy.
+ * The only thing the site stores in the browser: the visitor's cookie choice
+ * (localStorage). Named in the cookie policy.
  */
-export const COOKIE_NOTICE_KEY = "velhoura-cookie-notice";
+export const CONSENT_KEY = "velhoura-consent";
+
+/** After this many months the choice expires and the banner asks again. */
+export const CONSENT_MONTHS = 12;
+
+/** Key used by the old informative notice; removed on sight. */
+export const LEGACY_NOTICE_KEY = "velhoura-cookie-notice";

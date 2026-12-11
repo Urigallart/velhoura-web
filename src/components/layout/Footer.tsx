@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { activeSocials, contact, legalLinks, paymentsLink, site } from "@/data/site";
+import { CookieSettingsButton } from "@/components/legal/CookieConsent";
 import { getNav } from "@/data/localized";
 import { SocialLinks } from "./SocialLinks";
 import { localePath } from "@/i18n/locale";
@@ -118,6 +119,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className="group inline-flex cursor-pointer text-xs text-ink-mute transition-colors duration-300 hover:text-ink">
+                <span className="u-draw">{locale === "en" ? "Cookie settings" : "Configurar cookies"}</span>
+              </CookieSettingsButton>
+            </li>
           </ul>
         </div>
       </div>

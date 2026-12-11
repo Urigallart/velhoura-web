@@ -1,17 +1,19 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { COOKIE_NOTICE_KEY, legalUpdated, owner, processors, retention } from "@/data/legal";
+import { CookieSettingsButton } from "@/components/legal/CookieConsent";
+import { CONSENT_KEY, CONSENT_MONTHS, legalUpdated, owner, processors, retention } from "@/data/legal";
 import { maintenancePrice } from "@/data/plans";
 
 /**
  * The four legal documents: aviso legal, privacidad, cookies, términos.
  *
  * Written for a small Spanish studio under RGPD, LOPDGDD and LSSI-CE, and
- * kept accurate to what the site actually does: no analytics, no advertising
- * cookies, one contact form whose data goes by email. If the site starts
- * using analytics, ads or anything that stores data in the browser, the
- * cookie policy and the privacy policy must change with it — and a consent
- * banner becomes mandatory.
+ * kept accurate to what the site actually does: no advertising cookies,
+ * visit measurement (Vercel Web Analytics) only after consent, one contact
+ * form whose data goes by email, payments through Stripe. If the site adds
+ * anything that stores data in the browser or loads third-party tracking,
+ * the cookie policy, the privacy policy and the consent banner
+ * (CookieConsent.tsx) must change with it.
  *
  * Not legal advice. Have them reviewed before relying on them commercially.
  */
@@ -180,10 +182,11 @@ export const docs: Record<"notice" | "privacy" | "cookies" | "terms", LegalDoc> 
               <strong>Si solo navegas:</strong> el servidor que aloja la web
               registra datos técnicos de la conexión (como la dirección IP, el
               navegador y la hora de la visita) para poder servir la página y
-              protegerla frente a abusos. Contamos las visitas con Vercel Web
-              Analytics, que no usa cookies ni identifica a los visitantes: solo
-              suma páginas vistas de forma agregada. No usamos herramientas de
-              publicidad y no creamos perfiles de los visitantes.
+              protegerla frente a abusos. Solo si lo aceptas en el aviso de
+              cookies, contamos las visitas con Vercel Web Analytics, que no usa
+              cookies ni identifica a los visitantes: suma páginas vistas de forma
+              agregada. No usamos herramientas de publicidad y no creamos perfiles
+              de los visitantes.
             </p>
           </>
         ),
@@ -207,6 +210,12 @@ export const docs: Record<"notice" | "privacy" | "cookies" | "terms", LegalDoc> 
               <strong>Mantener la web segura</strong> y evitar envíos automáticos
               o abusivos del formulario. Base legal: nuestro interés legítimo en
               proteger el sitio (art. 6.1.f del RGPD).
+            </li>
+            <li>
+              <strong>Contar las visitas de forma agregada</strong>, para saber
+              qué páginas funcionan. Base legal: tu consentimiento en el aviso de
+              cookies (art. 6.1.a del RGPD), que puedes retirar cuando quieras
+              desde «Configurar cookies».
             </li>
           </ul>
         ),
@@ -242,7 +251,8 @@ export const docs: Record<"notice" | "privacy" | "cookies" | "terms", LegalDoc> 
               ))}
             </ul>
             <p>
-              Estos proveedores están en Estados Unidos. Las transferencias se
+              Vercel y Resend están en Estados Unidos; Stripe trata los datos en
+              la Unión Europea. Las transferencias a Estados Unidos se
               realizan con las garantías previstas en el RGPD, como el Marco de
               Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo
               aprobadas por la Comisión Europea. Solo comunicaremos datos a
@@ -294,7 +304,7 @@ export const docs: Record<"notice" | "privacy" | "cookies" | "terms", LegalDoc> 
   /* ── Política de cookies ─────────────────────────────────────────── */
   cookies: {
     title: "Política de cookies",
-    intro: `Qué cookies usa esta web (resumen: ninguna para seguirte). Última actualización: ${legalUpdated}.`,
+    intro: `Qué cookies y tecnologías parecidas usa esta web y cómo elegir (resumen: ninguna de publicidad, y la medición de visitas solo si la aceptas). Última actualización: ${legalUpdated}.`,
     sections: [
       {
         heading: "Qué son las cookies",
@@ -308,51 +318,89 @@ export const docs: Record<"notice" | "privacy" | "cookies" | "terms", LegalDoc> 
         ),
       },
       {
-        heading: "Qué cookies usa esta web",
+        heading: "Qué usa esta web",
         body: (
           <>
             <p>
-              <strong>Ninguna de analítica, publicidad ni redes sociales.</strong>{" "}
-              Esta web no instala cookies propias ni de terceros para medir
-              visitas, crear perfiles o mostrarte anuncios, ni guarda información
-              en tu navegador para seguirte. Las visitas se cuentan con Vercel
-              Web Analytics, que funciona sin cookies.
+              <strong>Ninguna cookie de publicidad ni de redes sociales.</strong>{" "}
+              Esta web no crea perfiles ni te muestra anuncios. Usa solo esto:
             </p>
+            <div className="not-prose -mx-1 overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-left text-[0.8125rem] leading-relaxed">
+                <thead>
+                  <tr className="border-b border-line-strong text-ink">
+                    <th className="px-2 py-2 font-medium">Nombre</th>
+                    <th className="px-2 py-2 font-medium">Titular</th>
+                    <th className="px-2 py-2 font-medium">Tipo y finalidad</th>
+                    <th className="px-2 py-2 font-medium">Duración</th>
+                  </tr>
+                </thead>
+                <tbody className="align-top text-ink-soft">
+                  <tr className="border-b border-line">
+                    <td className="px-2 py-2.5 font-mono text-[0.75rem] text-ink">{CONSENT_KEY}</td>
+                    <td className="px-2 py-2.5">Propia</td>
+                    <td className="px-2 py-2.5">
+                      Técnica, necesaria. Guarda en el almacenamiento local de tu
+                      navegador lo que has elegido en el aviso de cookies (si
+                      permites o no la medición de visitas) y la fecha. No te
+                      identifica.
+                    </td>
+                    <td className="px-2 py-2.5">{CONSENT_MONTHS} meses; después te volvemos a preguntar</td>
+                  </tr>
+                  <tr className="border-b border-line">
+                    <td className="px-2 py-2.5 text-ink">Vercel Web Analytics</td>
+                    <td className="px-2 py-2.5">Vercel Inc. (tercero)</td>
+                    <td className="px-2 py-2.5">
+                      Analítica, <strong className="text-ink">solo si la aceptas</strong>.
+                      Cuenta las páginas vistas de forma agregada para saber qué
+                      contenido funciona. No instala cookies ni guarda nada en tu
+                      navegador: el servidor calcula un identificador temporal a
+                      partir de la petición, que no permite saber quién eres y no
+                      sirve para seguirte por otras webs.
+                    </td>
+                    <td className="px-2 py-2.5">El identificador temporal se descarta a las 24 horas</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p>
-              Solo guardamos un dato en el almacenamiento local de tu navegador,
-              y únicamente si cierras el aviso de cookies:
+              Mientras no aceptes la medición de visitas, el script de Vercel Web
+              Analytics no se carga. Si la rechazas, la web funciona exactamente
+              igual.
             </p>
-            <ul>
-              <li>
-                <strong>{COOKIE_NOTICE_KEY}</strong> — propia, de preferencia.
-                Recuerda que ya has cerrado el aviso para no volver a mostrártelo.
-                Guarda solo el valor «dismissed», no te identifica y no caduca
-                hasta que borres los datos del navegador.
-              </li>
-            </ul>
             <p>
               Las tipografías se sirven desde nuestro propio servidor, sin
               conectar con Google, y no hay vídeos, mapas ni botones sociales
               incrustados de terceros.
             </p>
             <p>
-              Por eso el aviso que ves al entrar es informativo y no te pide que
-              aceptes nada: la ley solo exige tu consentimiento para las cookies
-              que no son necesarias, y guardar una preferencia que tú mismo has
-              indicado no lo requiere.
+              Si pagas un proyecto desde la página de gestiones y pagos, el pago
+              se hace en la página de Stripe (checkout.stripe.com), que usa sus
+              propias cookies necesarias para cobrar y prevenir el fraude. Se rigen
+              por la <Ext href="https://stripe.com/es/legal/cookies-policy">política de cookies de Stripe</Ext>.
             </p>
           </>
         ),
       },
       {
-        heading: "Si esto cambia",
+        heading: "Cómo aceptar, rechazar o cambiar tu elección",
         body: (
-          <p>
-            Si en el futuro incorporamos herramientas que usen cookies no
-            necesarias (por ejemplo, analítica), actualizaremos esta política y te
-            pediremos tu consentimiento antes de instalarlas, con la opción de
-            rechazarlas tan fácilmente como aceptarlas.
-          </p>
+          <>
+            <p>
+              La primera vez que entras te mostramos un aviso con los botones
+              «Aceptar» y «Rechazar», al mismo nivel, y la opción «Configurar». Si
+              lo cierras sin elegir, no se activa nada opcional.
+            </p>
+            <p>
+              Puedes cambiar de opinión o retirar tu consentimiento cuando quieras,
+              tan fácilmente como lo diste, desde el enlace «Configurar cookies» al
+              pie de cada página o aquí mismo:{" "}
+              <CookieSettingsButton className="cursor-pointer text-ink underline underline-offset-4 hover:text-ember">
+                Configurar cookies
+              </CookieSettingsButton>
+              . Si retiras el permiso, la medición se detiene en ese momento.
+            </p>
+          </>
         ),
       },
       {
@@ -360,8 +408,8 @@ export const docs: Record<"notice" | "privacy" | "cookies" | "terms", LegalDoc> 
         body: (
           <>
             <p>
-              Aunque esta web no las utilice, puedes revisar y borrar las cookies
-              de cualquier sitio desde la configuración de tu navegador:
+              Además, puedes revisar y borrar las cookies y los datos que guarda
+              cualquier web desde la configuración de tu navegador:
             </p>
             <ul>
               <li><Ext href="https://support.google.com/chrome/answer/95647">Google Chrome</Ext></li>

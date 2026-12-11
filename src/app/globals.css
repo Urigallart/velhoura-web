@@ -776,7 +776,7 @@ html[data-intro="play"] .cookie-notice {
 
 @media (max-width: 639px) {
   html[data-cookie-notice] .assistant-root {
-    bottom: 11.5rem;
+    bottom: calc(var(--cookie-notice-h, 10rem) + 1.75rem);
   }
 }
 
