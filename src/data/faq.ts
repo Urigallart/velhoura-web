@@ -52,6 +52,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Y cuando la web ya está publicada?",
-    a: `El mantenimiento es opcional y va aparte del precio de la web, desde ${maintenancePrice("es")} según el tamaño de la web: nos encargamos de las actualizaciones, copias de seguridad, de vigilar que siga en línea, de pequeños cambios de textos e imágenes y del soporte por email. Si prefieres llevarla tú, te la entregamos lista y te explicamos cómo hacerlo.`,
+    a: `El mantenimiento es opcional y va aparte del precio de la web, desde ${maintenancePrice("es")}, que es la opción más económica (según el tipo de web o programa, puede subir): nos encargamos de las actualizaciones, copias de seguridad, de vigilar que siga en línea, de pequeños cambios de textos e imágenes y del soporte por email. Si prefieres llevarla tú, te la entregamos lista y te explicamos cómo hacerlo.`,
   },
 ];

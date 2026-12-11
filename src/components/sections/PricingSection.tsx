@@ -16,7 +16,7 @@ const copy = {
     careOptional: "Opcional",
     care: "Una web necesita cuidados después de publicarse: actualizaciones, copias de seguridad, vigilar que siga funcionando y algún cambio de vez en cuando. Si quieres, nos encargamos nosotros cada mes y tú te olvidas. Se paga aparte del proyecto; si prefieres llevarla tú, te la entregamos lista y explicada.",
     from: "Desde",
-    fromNote: "Según el tamaño de la web",
+    fromNote: "Es la opción más económica. Según el tipo de web o programa, puede subir.",
   },
   en: {
     label: "Pricing",
@@ -27,7 +27,7 @@ const copy = {
     careOptional: "Optional",
     care: "A website needs looking after once it's live: updates, backups, making sure it keeps working and the odd change now and then. If you like, we take care of it every month and you can forget about it. It's billed separately from the project; if you'd rather run it yourself, we hand it over ready and explained.",
     from: "From",
-    fromNote: "Depending on the size of the site",
+    fromNote: "This is the cheapest option. It can go up depending on the type of website or program.",
   },
 };
 
@@ -122,7 +122,7 @@ export function PricingSection({ locale = "es" }: { locale?: Locale }) {
                 <p className="t-num mt-1 text-[2rem] font-semibold leading-none tracking-[-0.02em] text-ink">
                   {maintenancePrice(locale)}
                 </p>
-                <p className="mt-2 text-xs text-ink-mute">{t.fromNote}</p>
+                <p className="mt-2 text-xs leading-relaxed text-ink-mute md:ml-auto md:max-w-[26ch]">{t.fromNote}</p>
               </div>
             </div>
           </div>

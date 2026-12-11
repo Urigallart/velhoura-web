@@ -103,12 +103,13 @@ export const plans: Plan[] = [
 
 /**
  * Optional maintenance once a site is live, billed monthly and separately
- * from the project. The figure is a floor: the exact fee depends on the site
- * and goes in each proposal. Every mention on the site reads from here.
+ * from the project. The figure is the cheapest option: the fee goes up with the
+ * kind of website or program and is stated in each proposal. Every mention on
+ * the site reads from here.
  */
 export const maintenance = {
   /** Monthly starting price, in euros. */
-  from: 29,
+  from: 40,
   includes: {
     es: [
       "Actualizaciones y parches de seguridad",
@@ -127,6 +128,6 @@ export const maintenance = {
   },
 };
 
-/** "29 €/mes" / "€29/month". */
+/** "40 €/mes" / "€40/month". */
 export const maintenancePrice = (locale: "es" | "en") =>
   locale === "en" ? `€${maintenance.from}/month` : `${maintenance.from} €/mes`;

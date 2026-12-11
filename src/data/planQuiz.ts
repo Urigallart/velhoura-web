@@ -117,8 +117,8 @@ const care: QuizQuestion = {
     en: "It doesn't add to the price; it tells us how to hand it over.",
   },
   note: {
-    es: `Si quieres que nos encarguemos, el mantenimiento va aparte, desde ${maintenancePrice("es")}, fuera de esta estimación.`,
-    en: `If you'd like us to handle it, maintenance is billed separately, from ${maintenancePrice("en")}, outside this estimate.`,
+    es: `Si quieres que nos encarguemos, el mantenimiento va aparte, desde ${maintenancePrice("es")} (la opción más económica; según el tipo de web o programa puede subir), fuera de esta estimación.`,
+    en: `If you'd like us to handle it, maintenance is billed separately, from ${maintenancePrice("en")} (the cheapest option; it can go up depending on the type of website or program), outside this estimate.`,
   },
   options: [
     p("me", "Yo mismo, con unas instrucciones", "Me, with some instructions"),

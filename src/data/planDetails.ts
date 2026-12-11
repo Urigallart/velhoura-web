@@ -159,7 +159,7 @@ export const detailCopy = {
     idealFor: "Ideal para",
     includes: "Qué incluye",
     notIncluded:
-      `El precio no incluye IVA ni costes de terceros como dominio, alojamiento o licencias, que se indican aparte en el presupuesto. El mantenimiento una vez publicada la web es opcional y se paga aparte, desde ${maintenancePrice("es")}.`,
+      `El precio no incluye IVA ni costes de terceros como dominio, alojamiento o licencias, que se indican aparte en el presupuesto. El mantenimiento una vez publicada la web es opcional y se paga aparte, desde ${maintenancePrice("es")}, la opción más económica; según el tipo de web o programa puede subir.`,
     seeMore: "Ver qué incluye",
     priceFace: "Ver precio",
     featuresFace: "Ver características",
@@ -178,7 +178,7 @@ export const detailCopy = {
     idealFor: "Ideal for",
     includes: "What's included",
     notIncluded:
-      `The price excludes VAT and third-party costs such as domain, hosting or licences, which are listed separately in the quote. Maintenance once the site is live is optional and billed separately, from ${maintenancePrice("en")}.`,
+      `The price excludes VAT and third-party costs such as domain, hosting or licences, which are listed separately in the quote. Maintenance once the site is live is optional and billed separately, from ${maintenancePrice("en")}, the cheapest option; it can go up depending on the type of website or program.`,
     seeMore: "See what's included",
     priceFace: "Show price",
     featuresFace: "Show features",

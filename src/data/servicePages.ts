@@ -374,7 +374,7 @@ const basePages: ServicePage[] = [
       },
       {
         q: "¿Quién mantiene la aplicación después?",
-        a: `Podemos seguir encargándonos del mantenimiento con una cuota mensual aparte (desde ${maintenancePrice("es")}, según el proyecto), o dejarla documentada para que la gestione tu equipo. Las mejoras nuevas se presupuestan por separado.`,
+        a: `Podemos seguir encargándonos del mantenimiento con una cuota mensual aparte (desde ${maintenancePrice("es")} la opción más económica; según el tipo de web o programa puede subir), o dejarla documentada para que la gestione tu equipo. Las mejoras nuevas se presupuestan por separado.`,
       },
     ],
     related: ["diseno-web", "seo"],

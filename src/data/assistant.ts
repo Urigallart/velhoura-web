@@ -221,22 +221,22 @@ export const topics: Topic[] = [
       en: ["maintenance", "maintain", "after launch", "once it's live", "updates", "backups", "monthly", "support", "retainer"],
     },
     answer: {
-      es: `El mantenimiento es **opcional** y va **aparte** del precio de la web, **desde ${maintenancePrice("es")}**:
+      es: `El mantenimiento es **opcional** y va **aparte** del precio de la web, **desde ${maintenancePrice("es")}** (la opción más económica):
 • Actualizaciones y parches de seguridad
 • Copias de seguridad periódicas
 • Vigilamos que la web siga en línea
 • Pequeños cambios de textos e imágenes
 • Soporte por email
 
-La cuota exacta depende del tamaño de la web y te la indicamos en la propuesta. Si prefieres llevarla tú, te la entregamos lista y te explicamos cómo.`,
-      en: `Maintenance is **optional** and **separate** from the price of the site, **from ${maintenancePrice("en")}**:
+Según el tipo de web o programa la cuota puede subir; la exacta te la indicamos en la propuesta. Si prefieres llevarla tú, te la entregamos lista y te explicamos cómo.`,
+      en: `Maintenance is **optional** and **separate** from the price of the site, **from ${maintenancePrice("en")}** (the cheapest option):
 • Updates and security patches
 • Regular backups
 • We keep an eye on the site staying online
 • Small text and image changes
 • Email support
 
-The exact fee depends on the size of the site and is stated in the proposal. If you'd rather run it yourself, we hand it over ready and show you how.`,
+The fee can go up depending on the type of website or program; the exact figure is stated in the proposal. If you'd rather run it yourself, we hand it over ready and show you how.`,
     },
     next: ["prices", "contact"],
     contact: true,

@@ -617,7 +617,7 @@ const entries: Entry[] = [
         "Webs que cambian de vez en cuando",
         "Quien prefiere tener a alguien de confianza detrás",
       ],
-      priceNote: `Opcional y aparte del precio de la web, desde ${maintenancePrice("es")} según el tamaño de la web.`,
+      priceNote: `Opcional y aparte del precio de la web, desde ${maintenancePrice("es")}. Es la opción más económica: según el tipo de web o programa, puede subir.`,
       faqs: [
         { q: "¿Es obligatorio?", a: "No. Es opcional. Si prefieres llevar tú la web, te la entregamos lista y te explicamos cómo hacerlo." },
         { q: "¿Puedo contratarlo si la web no la habéis hecho vosotros?", a: "Cuéntanos cómo está hecha y te decimos si podemos encargarnos." },
@@ -649,7 +649,7 @@ const entries: Entry[] = [
         "Sites that change from time to time",
         "Anyone who prefers a trusted person behind it",
       ],
-      priceNote: `Optional and separate from the price of the site, from ${maintenancePrice("en")} depending on the size of the site.`,
+      priceNote: `Optional and separate from the price of the site, from ${maintenancePrice("en")}. This is the cheapest option: it can go up depending on the type of website or program.`,
       faqs: [
         { q: "Is it compulsory?", a: "No, it's optional. If you prefer to run the site yourself, we hand it over ready and explain how." },
         { q: "Can I hire it if you didn't build the site?", a: "Tell us how it's built and we'll say whether we can take it on." },
